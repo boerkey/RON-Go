@@ -58,11 +58,12 @@ var SocietyConditionInfluences = map[string]SocietyConditionModifiers{
 			enums.ResourceOil:       -5,  // -5 happiness (pollution and industrialization)
 		},
 		Events: map[string]float64{
-			"festival":        20,  // +20 happiness during festivals
-			"famine":         -30,  // -30 happiness during food shortage
-			"victory":         15,  // +15 happiness after military victory
-			"defeat":         -20,  // -20 happiness after military defeat
-			"high_taxes":     -10,  // -10 happiness from excessive taxation
+			"victory":             15,  // +15 happiness after military victory
+			"defeat":             -20,  // -20 happiness after military defeat
+			"economic_boom":       25,  // +25 happiness during economic prosperity
+			"recession":          -15,  // -15 happiness during economic downturn
+			"election":            10,  // +10 happiness from democratic participation
+			"corruption_scandal": -20,  // -20 happiness from government corruption
 		},
 	},
 	"prosperity": {
@@ -79,10 +80,10 @@ var SocietyConditionInfluences = map[string]SocietyConditionModifiers{
 			enums.ResourceKnowledge:   8,   // +8 prosperity (innovation)
 		},
 		Events: map[string]float64{
-			"trade_agreement": 25,  // +25 prosperity from new trade deals
-			"economic_boom":   30,  // +30 prosperity during good times
-			"recession":      -25,  // -25 prosperity during economic downturn
-			"war":           -15,  // -15 prosperity during wartime disruption
+			"economic_boom": 30,  // +30 prosperity during good times
+			"recession":    -25,  // -25 prosperity during economic downturn
+			"victory":       10,  // +10 prosperity from military success
+			"defeat":       -15,  // -15 prosperity from military disruption
 		},
 	},
 	"loyalty": {
@@ -97,11 +98,10 @@ var SocietyConditionInfluences = map[string]SocietyConditionModifiers{
 			enums.ResourceMedicine:  3,   // +3 loyalty (government cares)
 		},
 		Events: map[string]float64{
-			"victory":           25,  // +25 loyalty after military success
-			"liberation":        30,  // +30 loyalty after being liberated
-			"defeat":           -20,  // -20 loyalty after military defeat
-			"corruption_scandal": -25, // -25 loyalty from government corruption
-			"foreign_influence": -15,  // -15 loyalty from external propaganda
+			"victory":             25,  // +25 loyalty after military success
+			"defeat":             -20,  // -20 loyalty after military defeat
+			"corruption_scandal": -25,  // -25 loyalty from government corruption
+			"election":            15,  // +15 loyalty from legitimate governance
 		},
 	},
 	"peace": {
@@ -115,11 +115,10 @@ var SocietyConditionInfluences = map[string]SocietyConditionModifiers{
 			enums.ResourceMedicine:  5,   // +5 peace (health reduces desperation)
 		},
 		Events: map[string]float64{
-			"border_conflict":    -25, // -25 peace during border tensions
-			"terrorist_attack":   -30, // -30 peace after attacks
-			"peace_treaty":       40,  // +40 peace after signing peace agreement
-			"ceasefire":          20,  // +20 peace during ceasefire
-			"refugee_crisis":     -15, // -15 peace from population displacement
+			"victory":        20,  // +20 peace after military victory
+			"defeat":        -25,  // -25 peace after military defeat
+			"economic_boom":  15,  // +15 peace from prosperity
+			"recession":     -20,  // -20 peace from economic hardship
 		},
 	},
 	"freedom": {
@@ -134,11 +133,10 @@ var SocietyConditionInfluences = map[string]SocietyConditionModifiers{
 			enums.ResourceElectronics: 5,   // +5 freedom (communication technology)
 		},
 		Events: map[string]float64{
-			"democratic_reform":  30,  // +30 freedom from political liberalization
-			"constitution":       25,  // +25 freedom from rights protection
-			"martial_law":       -35,  // -35 freedom during emergency powers
-			"censorship":        -20,  // -20 freedom from information control
-			"election":           15,  // +15 freedom from democratic participation
+			"election":            15,  // +15 freedom from democratic participation
+			"corruption_scandal": -10,  // -10 freedom from authoritarian response
+			"victory":              5,  // +5 freedom from national confidence
+			"defeat":             -10,  // -10 freedom from security crackdowns
 		},
 	},
 }

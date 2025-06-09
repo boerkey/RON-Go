@@ -24,17 +24,21 @@ type BlocMember struct {
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
+// BlocTerritory is a territory that belongs to a bloc
+// Every gained or lost land(within the same RegionID and CountryID) should modify same BlocTerritory.
 type BlocTerritory struct {
 	ID        int       `json:"id"`
 	BlocID   int       `json:"bloc_id"`
 	CountryID uint8       `json:"country_id"` // top level
 	RegionID    uint16    `json:"region_id"` // inner level
+	Size        uint16    `json:"size"` // Every 10km2 = 1 size
 
-	Happiness int8    `json:"happiness"` // as a rate %
-	Freedom   int8    `json:"freedom"` // as a rate %
-	Loyalty   int8    `json:"loyalty"` // as a rate %
-	Prosperity int8    `json:"prosperity"` // as a rate %
-	Peace     int8    `json:"peace"` // as a rate %
+	Happiness uint8    `json:"happiness"` // as a rate %
+	Freedom   uint8    `json:"freedom"` // as a rate %
+	Loyalty   uint8    `json:"loyalty"` // as a rate %
+	Prosperity uint8    `json:"prosperity"` // as a rate %
+	Peace     uint8    `json:"peace"` // as a rate %
+	Stability uint8    `json:"stability"` // as a rate %
 	
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
