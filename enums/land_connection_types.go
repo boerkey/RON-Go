@@ -1,7 +1,7 @@
 package enums
 
 const (
-	LAND = 1
-	SEA  = 2
-	AIR  = 3
+	Land = 1
+	Sea  = 2
+	Air  = 3
 )

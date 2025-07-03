@@ -34,42 +34,42 @@ func TestGetConnectionTypeBetweenTwoRegions(t *testing.T) {
 			name:          "Direct neighbors with land connection",
 			region1ID:     1, // Northern Portugal
 			region2ID:     2, // Central Portugal  
-			expectedTypes: []int{enums.AIR, enums.LAND, enums.SEA}, // Both have sea access
+			expectedTypes: []int{enums.Air, enums.Land, enums.Sea}, // Both have sea access
 			description:   "Adjacent regions, both coastal",
 		},
 		{
 			name:          "Direct neighbors, both inland",
 			region1ID:     5, // Central Spain (inland)
 			region2ID:     6, // Eastern Spain (also inland)
-			expectedTypes: []int{enums.AIR, enums.LAND}, // Both inland and adjacent
+			expectedTypes: []int{enums.Air, enums.Land}, // Both inland and adjacent
 			description:   "Adjacent regions, both inland",
 		},
 		{
 			name:          "Multi-hop land connection",
 			region1ID:     1, // Northern Portugal
 			region2ID:     5, // Central Spain
-			expectedTypes: []int{enums.AIR, enums.LAND}, // Should connect by land via multi-hop
+			expectedTypes: []int{enums.Air, enums.Land}, // Should connect by land via multi-hop
 			description:   "Non-adjacent regions connected by land path",
 		},
 		{
 			name:          "Distant regions with sea access",
 			region1ID:     1,  // Northern Portugal (coastal)
 			region2ID:     15, // Scotland (coastal)
-			expectedTypes: []int{enums.AIR, enums.SEA}, // Both coastal but not adjacent
+			expectedTypes: []int{enums.Air, enums.Sea}, // Both coastal but not adjacent
 			description:   "Non-adjacent regions, both coastal",
 		},
 		{
 			name:          "Very distant coastal regions (different continents)",
 			region1ID:     1,  // Northern Portugal (coastal)
 			region2ID:     96, // Primorye Coast (Far East, coastal)
-			expectedTypes: []int{enums.AIR}, // Too far for sea connection
+			expectedTypes: []int{enums.Air}, // Too far for sea connection
 			description:   "Very distant coastal regions should only connect by air",
 		},
 		{
 			name:          "Distant inland regions (Central Spain to Northern Germany)",
 			region1ID:     5,  // Central Spain (inland)
 			region2ID:     12, // Northern Germany (inland)
-			expectedTypes: []int{enums.AIR}, // May not have direct land path due to geographic barriers
+			expectedTypes: []int{enums.Air}, // May not have direct land path due to geographic barriers
 			description:   "Distant inland regions - may be separated by geographic features",
 		},
 	}
@@ -185,16 +185,16 @@ func TestConnectionTypesWithVariousRegions(t *testing.T) {
 	t.Logf("Coastal to coastal (Region %d: %s -> Region %d: %s): %v", 
 		coastal1.ID, coastal1.Name, coastal2.ID, coastal2.Name, result)
 	
-	// Should have at least AIR
+	// Should have at least Air
 	hasAir := false
 	for _, connType := range result {
-		if connType == enums.AIR {
+		if connType == enums.Air {
 			hasAir = true
 			break
 		}
 	}
 	if !hasAir {
-		t.Error("Coastal to coastal connection should always have AIR connection")
+		t.Error("Coastal to coastal connection should always have Air connection")
 	}
 	
 	// Test inland to inland
@@ -202,22 +202,22 @@ func TestConnectionTypesWithVariousRegions(t *testing.T) {
 	t.Logf("Inland to inland (Region %d: %s -> Region %d: %s): %v", 
 		inland1.ID, inland1.Name, inland2.ID, inland2.Name, result)
 	
-	// Should have AIR, should not have SEA
+	// Should have Air, should not have Sea
 	hasAir = false
 	hasSea := false
 	for _, connType := range result {
-		if connType == enums.AIR {
+		if connType == enums.Air {
 			hasAir = true
 		}
-		if connType == enums.SEA {
+		if connType == enums.Sea {
 			hasSea = true
 		}
 	}
 	if !hasAir {
-		t.Error("Inland to inland connection should always have AIR connection")
+		t.Error("Inland to inland connection should always have Air connection")
 	}
 	if hasSea {
-		t.Error("Inland to inland connection should never have SEA connection")
+		t.Error("Inland to inland connection should never have Sea connection")
 	}
 	
 	// Test coastal to inland
@@ -225,21 +225,21 @@ func TestConnectionTypesWithVariousRegions(t *testing.T) {
 	t.Logf("Coastal to inland (Region %d: %s -> Region %d: %s): %v", 
 		coastal1.ID, coastal1.Name, inland1.ID, inland1.Name, result)
 	
-	// Should have AIR, should not have SEA
+	// Should have Air, should not have Sea
 	hasAir = false
 	hasSea = false
 	for _, connType := range result {
-		if connType == enums.AIR {
+		if connType == enums.Air {
 			hasAir = true
 		}
-		if connType == enums.SEA {
+		if connType == enums.Sea {
 			hasSea = true
 		}
 	}
 	if !hasAir {
-		t.Error("Coastal to inland connection should always have AIR connection")
+		t.Error("Coastal to inland connection should always have Air connection")
 	}
 	if hasSea {
-		t.Error("Coastal to inland connection should never have SEA connection (inland region has no sea access)")
+		t.Error("Coastal to inland connection should never have Sea connection (inland region has no sea access)")
 	}
 } 

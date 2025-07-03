@@ -28,7 +28,10 @@ func TestCalculateDistanceBetweenTwoCountries(t *testing.T) {
 			return 0, 0
 		}
 		
-		actualDistance := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2)
+		// Calculate both land and sea distances and use the shorter one
+		landDistance := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2, false)
+		seaDistance := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2, true)
+		actualDistance := math.Min(landDistance, seaDistance)
 		
 		// Use 5% tolerance for expected ranges
 		tolerance := actualDistance * 0.05
@@ -112,7 +115,7 @@ func TestCalculateDistanceBetweenTwoCountries(t *testing.T) {
 				t.Fatalf("Country with ID %d not found", tc.country2ID)
 			}
 
-			distance := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2)
+			distance := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2, false)
 			expectedMin, expectedMax := calculateExpectedRange(tc.country1ID, tc.country2ID)
 
 			// Special case for same country (should be exactly 0)
@@ -127,8 +130,16 @@ func TestCalculateDistanceBetweenTwoCountries(t *testing.T) {
 				}
 			}
 
-			t.Logf("Distance between %s and %s: %.2f km",
-				country1.Name, country2.Name, distance)
+			// Also test sea distance
+			seaDistance := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2, true)
+			if tc.country1ID == tc.country2ID {
+				if seaDistance != 0 {
+					t.Errorf("Sea distance between same country should be 0, got %.2f", seaDistance)
+				}
+			}
+
+			t.Logf("Distance between %s and %s: %.2f km (land), %.2f km (sea)",
+				country1.Name, country2.Name, distance, seaDistance)
 		})
 	}
 }
@@ -190,17 +201,27 @@ func TestCountryDistanceSymmetry(t *testing.T) {
 				t.Fatalf("One or both countries not found: %d, %d", pair.country1ID, pair.country2ID)
 			}
 
-			distance1to2 := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2)
-			distance2to1 := helpers.CalculateDistanceBetweenTwoCountries(*country2, *country1)
+			distance1to2 := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2, false)
+			distance2to1 := helpers.CalculateDistanceBetweenTwoCountries(*country2, *country1, false)
 
 			if math.Abs(distance1to2-distance2to1) > 0.001 {
-				t.Errorf("Distance symmetry failed: %s to %s = %.3f, %s to %s = %.3f",
+				t.Errorf("Land distance symmetry failed: %s to %s = %.3f, %s to %s = %.3f",
 					country1.Name, country2.Name, distance1to2,
 					country2.Name, country1.Name, distance2to1)
 			}
 
-			t.Logf("Symmetry confirmed: %s ↔ %s = %.2f km",
-				country1.Name, country2.Name, distance1to2)
+			// Also test sea distance symmetry
+			seaDistance1to2 := helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2, true)
+			seaDistance2to1 := helpers.CalculateDistanceBetweenTwoCountries(*country2, *country1, true)
+
+			if math.Abs(seaDistance1to2-seaDistance2to1) > 0.001 {
+				t.Errorf("Sea distance symmetry failed: %s to %s = %.3f, %s to %s = %.3f",
+					country1.Name, country2.Name, seaDistance1to2,
+					country2.Name, country1.Name, seaDistance2to1)
+			}
+
+			t.Logf("Symmetry confirmed: %s ↔ %s = %.2f km (land), %.2f km (sea)",
+				country1.Name, country2.Name, distance1to2, seaDistance1to2)
 		})
 	}
 }
@@ -265,7 +286,7 @@ func TestAllCountryDistances(t *testing.T) {
 				continue
 			}
 			
-			distance := helpers.CalculateDistanceBetweenTwoCountries(country1, country2)
+			distance := helpers.CalculateDistanceBetweenTwoCountries(country1, country2, false)
 			key := fmt.Sprintf("%s-%s", country1.Name, country2.Name)
 			distances[key] = distance
 			
@@ -326,6 +347,6 @@ func BenchmarkCountryDistanceCalculation(b *testing.B) {
 	
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2)
+		helpers.CalculateDistanceBetweenTwoCountries(*country1, *country2, false)
 	}
 } 

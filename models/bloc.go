@@ -33,12 +33,10 @@ type BlocTerritory struct {
 	RegionID    uint16    `json:"region_id"` // inner level
 	Size        uint16    `json:"size"` // Every 10km2 = 1 size
 
-	Happiness uint8    `json:"happiness"` // as a rate %
-	Freedom   uint8    `json:"freedom"` // as a rate %
-	Loyalty   uint8    `json:"loyalty"` // as a rate %
-	Prosperity uint8    `json:"prosperity"` // as a rate %
-	Peace     uint8    `json:"peace"` // as a rate %
-	Stability uint8    `json:"stability"` // as a rate %
+	// Core metrics affecting bloc behavior and success
+	Stability  int8    `json:"stability"`  // 0-100: Affects revolt risk, economic efficiency, and diplomatic relations
+	Happiness  int8    `json:"happiness"`  // 0-100: Population satisfaction, affects productivity and recruitment
+	Loyalty    int8    `json:"loyalty"`    // 0-100: Likelihood of remaining in current alliance/empire
 	
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`

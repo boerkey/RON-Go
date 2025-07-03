@@ -60,7 +60,7 @@ func GetCountryDistanceExamples() []CountryDistanceExample {
 		country2 := findCountry(pair.id2)
 		
 		if country1 != nil && country2 != nil {
-			distance := CalculateDistanceBetweenTwoCountries(*country1, *country2)
+			distance := CalculateDistanceBetweenTwoCountries(*country1, *country2, false)
 			examples = append(examples, CountryDistanceExample{
 				Country1: *country1,
 				Country2: *country2,
@@ -141,7 +141,7 @@ func FindClosestCountries(countryID int, n int) []CountryDistanceExample {
 	// Calculate distances to all other countries
 	for _, country := range data.Countries {
 		if country.ID != countryID {
-			distance := CalculateDistanceBetweenTwoCountries(*targetCountry, country)
+			distance := CalculateDistanceBetweenTwoCountries(*targetCountry, country, false)
 			results = append(results, CountryDistanceExample{
 				Country1: *targetCountry,
 				Country2: country,
@@ -173,7 +173,7 @@ func GetAllCountryDistances() map[string]float64 {
 				continue
 			}
 			
-			distance := CalculateDistanceBetweenTwoCountries(country1, country2)
+			distance := CalculateDistanceBetweenTwoCountries(country1, country2, false)
 			key := fmt.Sprintf("%s-%s", country1.Name, country2.Name)
 			distances[key] = distance
 		}
