@@ -6,7 +6,7 @@ type User struct {
 	ID        int       `json:"id"`
 	Name  	  string    `json:"name"`
 	ImgUrl    string    `json:"img_url"`
-	GroupID   int       `json:"group_id"`
+	BlocID   int       `json:"bloc_id"`
 	Money     uint64    `json:"money"`
 	Level     uint16    `json:"level"`
 	Exp       uint64    `json:"exp"`
