@@ -45,11 +45,11 @@ func TestGetConnectionTypeBetweenTwoRegions(t *testing.T) {
 			description:   "Adjacent regions, both inland",
 		},
 		{
-			name:          "Multi-hop land connection",
+			name:          "Non-adjacent regions (no direct land connection)",
 			region1ID:     1, // Northern Portugal
 			region2ID:     5, // Central Spain
-			expectedTypes: []int{enums.Air, enums.Land}, // Should connect by land via multi-hop
-			description:   "Non-adjacent regions connected by land path",
+			expectedTypes: []int{enums.Air}, // Not direct neighbors, so only air connection
+			description:   "Non-adjacent regions with no direct land connection",
 		},
 		{
 			name:          "Distant regions with sea access",

@@ -3,9 +3,9 @@ package helpers
 import (
 	"math"
 	"ron/constants"
-	"ron/data"
 	"ron/enums"
 	"ron/models"
+	"ron/data"
 )
 
 func CalculateDistanceBetweenTwoRegions(region1, region2 models.Region) float64 {
@@ -56,43 +56,16 @@ func GetCountryCenter(country models.Country) (float64, float64) {
 	return centerX, centerY
 }
 
-// canConnectByLand checks if two regions can be connected by land (including through multiple hops)
-func canConnectByLand(region1, region2 models.Region, allRegions []models.Region) bool {
+// canConnectByLand checks if two regions are direct neighbors by land
+func canConnectByLand(region1, region2 models.Region) bool {
 	if region1.ID == region2.ID {
 		return true
 	}
 	
-	// Create a map for faster region lookups
-	regionMap := make(map[int]models.Region)
-	for _, r := range allRegions {
-		regionMap[r.ID] = r
-	}
-	
-	// Use BFS to find a land path
-	visited := make(map[int]bool)
-	queue := []int{region1.ID}
-	visited[region1.ID] = true
-	
-	for len(queue) > 0 {
-		currentID := queue[0]
-		queue = queue[1:]
-		
-		current := regionMap[currentID]
-		
-		// Check all neighbors of the current region
-		for _, neighborID := range current.NeighboringRegions {
-			nID := int(neighborID)
-			
-			// If we found the target region, we have a land path
-			if nID == region2.ID {
-				return true
-			}
-			
-			// If we haven't visited this neighbor yet, add it to the queue
-			if !visited[nID] {
-				visited[nID] = true
-				queue = append(queue, nID)
-			}
+	// Check if region2 is a direct neighbor of region1
+	for _, neighborID := range region1.NeighboringRegions {
+		if int(neighborID) == region2.ID {
+			return true
 		}
 	}
 	
@@ -130,9 +103,8 @@ func GetConnectionTypeBetweenTwoRegions(region1, region2 models.Region) []int {
 	// LAND connection using enhanced pathfinding
 	// We need all regions for pathfinding - this is a limitation of the current design
 	// In a real implementation, you'd pass allRegions as a parameter or use a service
-	allRegions := data.Regions // Access to all regions for pathfinding
 	
-	if canConnectByLand(region1, region2, allRegions) {
+	if canConnectByLand(region1, region2) {
 		connectionTypes = append(connectionTypes, enums.Land)
 	}
 	
@@ -142,4 +114,14 @@ func GetConnectionTypeBetweenTwoRegions(region1, region2 models.Region) []int {
 	}
 	
 	return connectionTypes
+}
+
+func GetRegionsOfCountry(countryID int) []models.Region {
+	regions := []models.Region{}
+	for _, region := range data.Regions {
+		if region.CountryID == countryID {
+			regions = append(regions, region)
+		}
+	}
+	return regions
 }
