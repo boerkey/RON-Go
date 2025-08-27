@@ -30,8 +30,6 @@ type TechnologyData struct {
 	RequiredResources []Resource  `json:"required_resources"`
 	RequiredTechnologies []Technology  `json:"required_technologies"`
 	RequiredZent uint16 `json:"required_zent"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type BuildingData struct {
@@ -40,8 +38,32 @@ type BuildingData struct {
 	RequiredResources []Resource  `json:"required_resources"`
 	RequiredTechnologies []Technology  `json:"required_technologies"`
 	RequiredZent uint16 `json:"required_zent"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+}
+
+type RequiredResourceData struct {
+	ID        int       `json:"id"`
+	ResourceID int `json:"resource_id"`
+	Amount uint32 `json:"amount"`
+}
+
+type UnitData struct {
+	ID        int       `json:"id"`
+	Attack    uint8 `json:"attack"` // Raw
+	Health    uint16 `json:"health"` // Raw
+	Defence   uint8 `json:"defence"` // Applies as ratio - Ex 1 means = 5%
+	Type  	  uint8 `json:"type"` // Land, Sea, Air
+	Category uint8 `json:"category"` // Infantry, Cavalry, Artillery, Air, Naval.. etc
+	Mobility  uint8 `json:"mobility"` // Both for movement speed and initiative
+	ShootPerRound uint8 `json:"shoot_per_round"` // How many times unit can shoot per round * Attack
+	ShootRange uint8 `json:"shoot_range"` // How many squares unit can shoot
+	DamageMultiplierToLand float64 `gorm:"type:decimal(5,2);default:0" json:"damage_multiplier_to_land"` // How much damage unit does to land units
+	DamageMultiplierToSea float64 `gorm:"type:decimal(5,2);default:0" json:"damage_multiplier_to_sea"` // How much damage unit does to sea units
+	DamageMultiplierToAir float64 `gorm:"type:decimal(5,2);default:0" json:"damage_multiplier_to_air"` // How much damage unit does to air units
+
+	RequiredAmmunitionType uint8 `json:"required_ammunition_type"` // Ammo type required for unit to shoot
+	RequiredPopulation []uint8 `json:"required_population"` // Population required for unit to train - Soldier, Technician etc..
+	RequiredResources []RequiredResourceData `json:"required_resources"`
+	RequiredZent uint32 `json:"required_zent"`
 }
 
 type Country struct {

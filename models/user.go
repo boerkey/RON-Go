@@ -7,7 +7,7 @@ type User struct {
 	Name  	  string    `json:"name"`
 	ImgUrl    string    `json:"img_url"`
 	GroupID   int       `json:"group_id"`
-	Money     uint64    `json:"money"`
+	Zent     uint64    `json:"zent"`
 	Level     uint16    `json:"level"`
 	Exp       uint64    `json:"exp"`
 	RequiredExp    uint64    `json:"required_exp"`
@@ -29,7 +29,7 @@ type User struct {
 	// - Project and construction management
 	
 	// International relations and negotiations
-	Diplomacy int8 `json:"diplomacy"` // Affects:
+	Communication int8 `json:"communication"` // Affects:
 	// - Foreign relations and alliances
 	// - Trade agreements and negotiations
 	// - Cultural influence and soft power
@@ -43,22 +43,15 @@ type User struct {
 	// - Information gathering and analysis
 	// - Political manipulation
 	// - Internal security
+
+	Production int8 `json:"production"` // Affects:
+	// - Resource production and efficiency
+	// - Infrastructure development
+	// - Population and territory management
+	// - Tax collection and efficiency
+	// - Project and construction management
 	
-	// Scientific and technological advancement
-	Scholarship int8 `json:"scholarship"` // Affects:
-	// - Research and development speed
-	// - Technology advancement
-	// - Education system quality
-	// - Innovation rate
-	// - Scientific breakthroughs
 	
-	// Personal influence and crisis management
-	Leadership int8 `json:"leadership"` // Affects:
-	// - Population loyalty and happiness
-	// - Crisis management effectiveness
-	// - Advisor recruitment and efficiency
-	// - Decision making quality
-	// - National unity and morale
 	
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
